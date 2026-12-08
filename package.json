@@ -1,0 +1,65 @@
+{
+  "name": "vscode-open-left",
+  "displayName": "Open Left (Patch Manager)",
+  "description": "让 VS Code 新建编辑器组默认开在左侧的补丁管理器（修改程序文件，非官方支持）",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "editor group",
+    "split",
+    "left",
+    "patch"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:vscodeOpenLeft.patch",
+    "onCommand:vscodeOpenLeft.restore",
+    "onCommand:vscodeOpenLeft.status"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscodeOpenLeft.patch",
+        "title": "应用补丁：新编辑组默认开在左侧",
+        "category": "Open Left"
+      },
+      {
+        "command": "vscodeOpenLeft.restore",
+        "title": "还原官方文件",
+        "category": "Open Left"
+      },
+      {
+        "command": "vscodeOpenLeft.status",
+        "title": "查看补丁状态",
+        "category": "Open Left"
+      }
+    ],
+    "configuration": {
+      "title": "Open Left",
+      "properties": {
+        "vscodeOpenLeft.autoCheckOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "启动时检查补丁是否仍然有效（VS Code 升级后补丁会失效，可在这里关闭提示）。"
+        }
+      }
+    }
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  }
+}
